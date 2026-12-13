@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you, always</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffd9e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="For Lulu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style id="shell">
+:root{color-scheme:light;--bg:#ffd9e4;--ink:#4a1230;--soft:#86385a;--card:#fff5f8;--acc:#ff2e63;--accd:#c4124a;--pink:#ffb3c7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;display:grid;place-items:center;padding:24px max(16px,5vw);text-align:center}
+.box{width:100%;max-width:420px}
+svg{display:block;width:min(62vw,34vh,250px);height:auto;margin:0 auto}
+.whole{transform-box:view-box;transform-origin:150px 288px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.hi{font:500 19px/1.2 Fredoka,system-ui,sans-serif;color:var(--soft);margin:14px 0 0}
+h1{font:600 clamp(30px,6vw,44px)/1.05 Fredoka,system-ui,sans-serif;margin:6px 0 18px}
+form{display:grid;gap:14px}
+label{font:500 19px/1.3 Fredoka,system-ui,sans-serif;color:var(--soft)}
+input{font:500 18px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--pink);border-radius:999px;padding:13px 20px;text-align:center;width:100%;outline:0}
+input:focus{border-color:var(--acc)}
+button{font:600 20px/1.1 Fredoka,system-ui,sans-serif;border:0;border-radius:999px;padding:.7em 1.6em;min-height:50px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 6px 0 var(--accd)}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accd)}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#msg{min-height:1.6em;margin:16px 0 0;font:500 17px/1.3 Fredoka,system-ui,sans-serif;color:var(--acc)}
+.busy form,.busy .link,.busy #hint{display:none}
+.link{background:none;box-shadow:none;color:var(--soft);font:500 17px/1.2 Fredoka,system-ui,sans-serif;min-height:44px;padding:.5em 1em;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.link:active{transform:none;box-shadow:none}
+#hint{font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--acc);margin:2px 0 0;animation:pop .35s ease both}
+[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="box">
+<svg viewBox="0 0 300 300" role="img" aria-label="A little teddy bear hugging a big red heart">
+<defs>
+<clipPath id="cb"><ellipse cx="150" cy="222" rx="80" ry="64"/></clipPath>
+<clipPath id="ch"><circle cx="150" cy="118" r="70"/></clipPath>
+<clipPath id="ck"><path d="M150 268C100 236 86 204 110 186C128 173 145 182 150 197C155 182 172 173 190 186C214 204 200 236 150 268Z"/></clipPath>
+<linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c84"/><stop offset="1" stop-color="#e3164d"/></linearGradient>
+</defs>
+<ellipse cx="150" cy="289" rx="100" ry="9" fill="rgba(122,20,60,.16)"/>
+<g class="whole">
+<circle cx="90" cy="62" r="25" fill="#c98b5e"/><circle cx="90" cy="62" r="13" fill="#f6b3c4"/>
+<circle cx="210" cy="62" r="25" fill="#b0744a"/><circle cx="210" cy="62" r="13" fill="#e99db1"/>
+<ellipse cx="102" cy="274" rx="28" ry="15" fill="#b0744a"/><ellipse cx="198" cy="274" rx="28" ry="15" fill="#a56b42"/>
+<ellipse cx="100" cy="275" rx="14" ry="8" fill="#f6b3c4"/><ellipse cx="200" cy="275" rx="14" ry="8" fill="#e99db1"/>
+<ellipse cx="150" cy="222" rx="80" ry="64" fill="#b0744a"/>
+<ellipse cx="140" cy="212" rx="76" ry="60" fill="#c98b5e" clip-path="url(#cb)"/>
+<ellipse cx="150" cy="238" rx="46" ry="38" fill="#f3d6b6"/>
+<circle cx="150" cy="118" r="70" fill="#b0744a"/>
+<circle cx="141" cy="108" r="66" fill="#c98b5e" clip-path="url(#ch)"/>
+<path d="M100 90A60 60 0 0 1 128 60" stroke="#e3ae84" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="150" cy="143" rx="32" ry="24" fill="#f3d6b6"/>
+<ellipse cx="150" cy="131" rx="11" ry="8" fill="#4a2a1f"/>
+<path d="M150 139V146M138 146Q144 154 150 146Q156 154 162 146" stroke="#4a2a1f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="102" cy="141" rx="13" ry="8" fill="#ff8fab" opacity=".6"/>
+<ellipse cx="198" cy="141" rx="13" ry="8" fill="#ff8fab" opacity=".6"/>
+<circle cx="120" cy="110" r="10" fill="#2e1a14"/><circle cx="180" cy="110" r="10" fill="#2e1a14"/><circle cx="123.5" cy="106" r="3.6" fill="#fff"/><circle cx="183.5" cy="106" r="3.6" fill="#fff"/>
+<path d="M150 268C100 236 86 204 110 186C128 173 145 182 150 197C155 182 172 173 190 186C214 204 200 236 150 268Z" fill="url(#gh)"/>
+<ellipse cx="188" cy="248" rx="46" ry="42" fill="#c8103f" opacity=".75" clip-path="url(#ck)"/>
+<ellipse cx="104" cy="214" rx="17" ry="21" fill="#c98b5e" transform="rotate(-20 104 214)"/>
+<ellipse cx="196" cy="214" rx="17" ry="21" fill="#b0744a" transform="rotate(20 196 214)"/>
+</g>
+</svg>
+<p class="hi">Shh, it's a secret.</p>
+<h1>Only Lulu can open this</h1>
+<form id="f" autocomplete="off">
+<label for="pw">Our favorite place to eat (you always force me)</label>
+<input id="pw" name="pw" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<button id="go" type="submit">Unlock</button>
+</form>
+<button id="hintBtn" class="link" type="button" aria-controls="hint" aria-expanded="false">Need a hint?</button>
+<p id="hint" hidden>sushi</p>
+<p id="msg" role="status"></p>
+</div>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const KEY = 'lulu-key';
+const msg = $('#msg'), form = $('#f'), btn = $('#go');
+let waiting = false;
+
+async function load() {
+  const r = await fetch('love.bin');
+  if (!r.ok) throw new Error('missing');
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const reader = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    if (waiting) msg.textContent = `Opening your surprise… ${Math.min(99, Math.round(got / total * 100))}%`;
+  }
+  const out = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+let binP = load();
+binP.catch(() => {});
+
+let keysP = fetch('keys.json').then(r => r.json());
+keysP.catch(() => {});
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+// Turns her answer into the page key, or null if no accepted answer matches.
+async function findKey(pw, keys) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pw)), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(keys.salt), iterations: keys.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  for (const w of keys.wraps) {
+    const b = b64(w);
+    try { return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.subarray(0, 12)}, k, b.subarray(12))); } catch (e) {}
+  }
+  return null;
+}
+async function unseal(raw, b) {
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.subarray(0, 12)}, key, b.subarray(12)));
+}
+function show(plain) {
+  const hl = new DataView(plain.buffer, plain.byteOffset).getUint32(0);
+  const head = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + hl)));
+  const base = 4 + hl, map = {};
+  head.photos.forEach(p => {
+    map[p.n] = URL.createObjectURL(new Blob([plain.subarray(base + p.off, base + p.off + p.len)], {type: 'image/jpeg'}));
+  });
+  window.__p = map;
+  const doc = new DOMParser().parseFromString(head.html, 'text/html');
+  $('#shell').remove();
+  [...doc.head.children].forEach(n => { if (n.tagName !== 'TITLE') document.head.appendChild(document.importNode(n, true)); });
+  document.body.replaceWith(document.importNode(doc.body, true));
+  document.querySelectorAll('body script').forEach(s => {
+    const n = document.createElement('script');
+    n.textContent = s.textContent;
+    s.replaceWith(n);
+  });
+  scrollTo(0, 0);
+}
+
+$('#hintBtn').addEventListener('click', e => {
+  $('#hint').hidden = false;
+  e.currentTarget.setAttribute('aria-expanded', 'true');
+});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('#pw').value;
+  if (!norm(pw)) { msg.textContent = 'Type your answer first, my love.'; return; }
+  btn.disabled = true;
+  waiting = true;
+  msg.textContent = 'Opening your surprise…';
+  let b, keys;
+  try { [b, keys] = await Promise.all([binP, keysP]); } catch (err) {
+    binP = load();
+    binP.catch(() => {});
+    keysP = fetch('keys.json').then(r => r.json());
+    keysP.catch(() => {});
+    try { [b, keys] = await Promise.all([binP, keysP]); } catch (err2) {
+      msg.textContent = "I couldn't load it. Check your internet and try again.";
+      btn.disabled = false;
+      return;
+    }
+  }
+  msg.textContent = 'Unlocking…';
+  const raw = await findKey(pw, keys).catch(() => null);
+  if (!raw) {
+    msg.textContent = "Hmm, that's not it. Try again, my love.";
+    form.classList.remove('shake');
+    void form.offsetWidth;
+    form.classList.add('shake');
+    btn.disabled = false;
+    return;
+  }
+  let plain;
+  try { plain = await unseal(raw, b); } catch (err) {
+    msg.textContent = "Something went wrong opening it. Please try again.";
+    btn.disabled = false;
+    return;
+  }
+  try { localStorage.setItem(KEY, btoa(String.fromCharCode(...raw))); } catch (err) {}
+  show(plain);
+});
+
+(async () => {
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) return;
+  document.body.classList.add('busy');
+  waiting = true;
+  msg.textContent = 'Opening your surprise…';
+  try {
+    show(await unseal(b64(saved), await binP));
+  } catch (e) {
+    try { localStorage.removeItem(KEY); } catch (e2) {}
+    document.body.classList.remove('busy');
+    waiting = false;
+    msg.textContent = '';
+  }
+})();
+
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
