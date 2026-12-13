@@ -1,4 +1,4 @@
-const C = 'lulu-1797203600868';
+const C = 'lulu-1797204401369';
 const FILES = ['./', 'index.html', 'love.bin', 'keys.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
