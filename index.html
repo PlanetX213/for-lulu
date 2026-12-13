@@ -96,12 +96,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 {
 const $ = s => document.querySelector(s);
 const norm = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-const KEY = 'lulu-key';
+// The first version remembered the unlock and skipped this page. Forget any remembered unlock.
+try { localStorage.removeItem('lulu-key'); } catch (e) {}
 const msg = $('#msg'), form = $('#f'), btn = $('#go');
 let waiting = false;
 
-async function load() {
-  const r = await fetch('love.bin');
+// 'no-cache' asks the server whether the file changed, so an update always shows.
+async function load(mode = 'no-cache') {
+  const r = await fetch('love.bin', {cache: mode});
   if (!r.ok) throw new Error('missing');
   const total = +r.headers.get('content-length') || 0;
   if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
@@ -122,7 +124,8 @@ async function load() {
 let binP = load();
 binP.catch(() => {});
 
-let keysP = fetch('keys.json').then(r => r.json());
+const loadKeys = (mode = 'no-cache') => fetch('keys.json', {cache: mode}).then(r => r.json());
+let keysP = loadKeys();
 keysP.catch(() => {});
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
@@ -176,7 +179,7 @@ form.addEventListener('submit', async e => {
   try { [b, keys] = await Promise.all([binP, keysP]); } catch (err) {
     binP = load();
     binP.catch(() => {});
-    keysP = fetch('keys.json').then(r => r.json());
+    keysP = loadKeys();
     keysP.catch(() => {});
     try { [b, keys] = await Promise.all([binP, keysP]); } catch (err2) {
       msg.textContent = "I couldn't load it. Check your internet and try again.";
@@ -185,8 +188,19 @@ form.addEventListener('submit', async e => {
     }
   }
   msg.textContent = 'Unlocking…';
-  const raw = await findKey(pw, keys).catch(() => null);
-  if (!raw) {
+  let raw = await findKey(pw, keys).catch(() => null);
+  let plain = raw && await unseal(raw, b).catch(() => null);
+  if (!plain) {
+    // A half-updated old copy can make the right answer fail: fetch both files fresh and try once more.
+    try {
+      const [b2, keys2] = await Promise.all([load('reload'), loadKeys('reload')]);
+      binP = Promise.resolve(b2);
+      keysP = Promise.resolve(keys2);
+      raw = await findKey(pw, keys2).catch(() => null);
+      plain = raw && await unseal(raw, b2).catch(() => null);
+    } catch (err) {}
+  }
+  if (!plain) {
     msg.textContent = "Hmm, that's not it. Try again, my love.";
     form.classList.remove('shake');
     void form.offsetWidth;
@@ -194,34 +208,10 @@ form.addEventListener('submit', async e => {
     btn.disabled = false;
     return;
   }
-  let plain;
-  try { plain = await unseal(raw, b); } catch (err) {
-    msg.textContent = "Something went wrong opening it. Please try again.";
-    btn.disabled = false;
-    return;
-  }
-  try { localStorage.setItem(KEY, btoa(String.fromCharCode(...raw))); } catch (err) {}
   show(plain);
 });
 
-(async () => {
-  let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (!saved) return;
-  document.body.classList.add('busy');
-  waiting = true;
-  msg.textContent = 'Opening your surprise…';
-  try {
-    show(await unseal(b64(saved), await binP));
-  } catch (e) {
-    try { localStorage.removeItem(KEY); } catch (e2) {}
-    document.body.classList.remove('busy');
-    waiting = false;
-    msg.textContent = '';
-  }
-})();
-
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).catch(() => {}));
 }
 </script>
 </body>
